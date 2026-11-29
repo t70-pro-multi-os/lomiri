@@ -404,6 +404,7 @@ qml/Panel/Indicators/IndicatorMenuItemFactory.qml
 qml/Panel/Indicators/IndicatorsLight.qml
 qml/Panel/Indicators/MessageMenuItemFactory.qml
 qml/Panel/MenuContent.qml
+qml/Panel/OnScreenKeyboardButton.qml
 qml/Panel/WithCutouts/LomiriPanel/PanelBar.qml
 qml/Panel/WithoutCutouts/LomiriPanel/PanelBar.qml
 qml/Panel/WithCutouts/LomiriPanel/PanelItemRow.qml

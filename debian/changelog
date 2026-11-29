@@ -1,3 +1,17 @@
+lomiri (0.6.2+0~20261129041526.552+ubports26.04.1~1.gbpfeda2b+t70pro6) unstable; urgency=medium
+
+  * The on-screen keyboard on request: a keyboard button in the panel, left
+    of the indicators, brings it up for the focused window, also one that
+    never asks for it (an X11 program, a game), where maliit types its keys
+    as key presses; tapped again, or when another window gets the focus or
+    the greeter comes up, it goes away. Shown while no hardware keyboard is
+    attached by default; com.lomiri.Shell.OnScreenKeyboard summon-button
+    is never, no-keyboard or always. Asked for with a hardware keyboard
+    attached, the keyboard comes up too. Utils.OnScreenKeyboard is maliit's
+    org.maliit.OnScreenKeyboard1.
+
+ -- lexia lim <limlexia@gmail.com>  Mon, 30 Nov 2026 00:15:52 +0900
+
 lomiri (0.6.2+0~20261129041526.552+ubports26.04.1~1.gbpfeda2b+t70pro5) unstable; urgency=medium
 
   * Korean: fuzzy and untranslated entries translated; the workspace

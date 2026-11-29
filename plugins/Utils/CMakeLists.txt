@@ -41,6 +41,7 @@ set(QMLPLUGIN_SRC
     quicklistproxymodel.cpp
     fileio.cpp
     displaycutoutsmodel.cpp
+    onscreenkeyboard.cpp
     plugin.cpp
     )
 

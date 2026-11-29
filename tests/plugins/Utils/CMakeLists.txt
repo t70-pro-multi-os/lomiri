@@ -39,3 +39,15 @@ add_lomiri_unittest(URLDispatcher dbus-test-runner
     ARGS --task $<TARGET_FILE:URLDispatcherTestExec>
     ENVIRONMENT LD_LIBRARY_PATH=${CMAKE_BINARY_DIR}/plugins/Utils
 )
+
+# OnScreenKeyboard talks to a fake maliit-server on its own session bus
+add_executable(OnScreenKeyboardTestExec OnScreenKeyboardTest.cpp)
+target_link_libraries(OnScreenKeyboardTestExec Qt5::Test Qt5::Core Qt5::DBus Utils-qml)
+install(TARGETS OnScreenKeyboardTestExec
+    DESTINATION "${SHELL_PRIVATE_FULL_LIBEXECDIR}/tests/plugins/Utils"
+)
+add_lomiri_unittest(OnScreenKeyboard dbus-test-runner
+    ARG_PREFIX "--parameter"
+    ARGS --task $<TARGET_FILE:OnScreenKeyboardTestExec>
+    ENVIRONMENT LD_LIBRARY_PATH=${CMAKE_BINARY_DIR}/plugins/Utils
+)

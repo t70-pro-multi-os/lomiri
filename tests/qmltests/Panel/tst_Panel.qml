@@ -87,6 +87,8 @@ PanelUI {
 
         function cleanup() {
             panel.hasKeyboard = false;
+            panel.oskButtonWanted = false;
+            panel.greeterShown = false;
             panel.indicators.hide();
             panel.applicationMenus.hide();
             waitForAllAnimationToComplete("initial");
@@ -564,6 +566,40 @@ PanelUI {
             }
 
             compare(item.hidden, data.hidden);
+        }
+
+        function test_onScreenKeyboardButton() {
+            var button = findChild(panel, "oskButton");
+            verify(button);
+            compare(button.shown, false);
+            tryCompare(button, "opacity", 0);
+
+            panel.oskButtonWanted = true;
+            tryCompare(button, "opacity", 1);
+            verify(button.width > 0);
+            // Left of the indicators, on the panel bar
+            var indicatorsBar = findChild(panel, "indicators");
+            compare(button.y, 0);
+            compare(button.height, panel.minimizedPanelHeight);
+            tryCompareFunction(function() {
+                return Math.round(button.x + button.width)
+                    === Math.round(panel.width - panel.indicators.barWidth); }, true);
+
+            // Not over the opened indicators, nor on the greeter
+            panel.indicators.show();
+            tryCompare(button, "shown", false);
+            panel.indicators.hide();
+            tryCompare(panel.indicators, "fullyClosed", true);
+            tryCompare(button, "shown", true);
+
+            panel.greeterShown = true;
+            tryCompare(button, "shown", false);
+            panel.greeterShown = false;
+            tryCompare(button, "shown", true);
+
+            // A tap without maliit on the bus does nothing (and does not open the indicators)
+            mouseClick(button);
+            compare(panel.indicators.fullyClosed, true);
         }
 
         function test_visibleIndicators_data() {

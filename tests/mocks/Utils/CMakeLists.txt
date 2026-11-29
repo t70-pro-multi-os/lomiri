@@ -29,6 +29,7 @@ set(QMLPLUGIN_SRC
     ${CMAKE_SOURCE_DIR}/plugins/Utils/tabfocusfence.cpp
     ${CMAKE_SOURCE_DIR}/plugins/Utils/expressionfiltermodel.cpp
     ${CMAKE_SOURCE_DIR}/plugins/Utils/quicklistproxymodel.cpp
+    ${CMAKE_SOURCE_DIR}/plugins/Utils/onscreenkeyboard.cpp
     ${APPLICATION_API_INCLUDEDIR}/lomiri/shell/application/ApplicationManagerInterface.h
     ${APPLICATION_API_INCLUDEDIR}/lomiri/shell/application/ApplicationInfoInterface.h
     ${APPLICATION_API_INCLUDEDIR}/lomiri/shell/application/MirSurfaceInterface.h

@@ -5,6 +5,7 @@ usr/libexec/lomiri-systemd-wrapper
 usr/share/accountsservice/interfaces
 usr/share/dbus-1/interfaces
 usr/share/glib-2.0/schemas/com.lomiri.Shell.HomeScreen.gschema.xml
+usr/share/glib-2.0/schemas/com.lomiri.Shell.OnScreenKeyboard.gschema.xml
 usr/share/locale
 usr/share/polkit-1/rules.d/50-com.lomiri.wizard.rules
 var/lib/lomiri/version

@@ -46,6 +46,7 @@
 #include "quicklistproxymodel.h"
 #include "fileio.h"
 #include "displaycutoutsmodel.h"
+#include "onscreenkeyboard.h"
 
 static QObject *createWindowStateStorage(QQmlEngine *engine, QJSEngine *scriptEngine)
 {
@@ -73,6 +74,13 @@ static QObject *createFileIo(QQmlEngine *engine, QJSEngine *scriptEngine)
     Q_UNUSED(engine)
     Q_UNUSED(scriptEngine)
     return new FileIo();
+}
+
+static QObject *createOnScreenKeyboard(QQmlEngine *engine, QJSEngine *scriptEngine)
+{
+    Q_UNUSED(engine)
+    Q_UNUSED(scriptEngine)
+    return new OnScreenKeyboard();
 }
 
 void UtilsPlugin::registerTypes(const char *uri)
@@ -107,4 +115,5 @@ void UtilsPlugin::registerTypes(const char *uri)
     qmlRegisterType<QuickListProxyModel>(uri, 0, 1, "QuickListProxyModel");
     qmlRegisterSingletonType<FileIo>(uri, 0, 1, "FileIo", createFileIo);
     qmlRegisterType<DisplayCutoutsModel>(uri, 0, 1, "DisplayCutoutsModel");
+    qmlRegisterSingletonType<OnScreenKeyboard>(uri, 0, 1, "OnScreenKeyboard", createOnScreenKeyboard);
 }

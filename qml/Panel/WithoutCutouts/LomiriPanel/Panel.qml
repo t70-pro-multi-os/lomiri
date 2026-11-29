@@ -51,6 +51,8 @@ Item {
     property real panelAreaShowProgress: 1.0
     property bool greeterShown: false
     property bool hasKeyboard: false
+    // Show the keyboard button (OnScreenKeyboardButton) left of the indicators
+    property bool oskButtonWanted: false
     property bool supportsMultiColorLed: true
     property var blurSource : null
 
@@ -507,6 +509,23 @@ Item {
                 if (!enabled) hide();
             }
         }
+    }
+
+    OnScreenKeyboardButton {
+        id: oskButton
+        objectName: "oskButton"
+        parent: panelArea
+        anchors {
+            top: parent.top
+            right: parent.right
+            rightMargin: __indicators.barWidth
+        }
+        height: minimizedPanelHeight
+        shown: root.oskButtonWanted
+               && !root.greeterShown
+               && __indicators.fullyClosed
+               && __applicationMenus.fullyClosed
+               && !callHint.visible
     }
 
     IndicatorsLight {

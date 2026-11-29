@@ -47,6 +47,7 @@
 #include <expressionfiltermodel.h>
 #include <quicklistproxymodel.h>
 #include <deviceinfo.h>
+#include <onscreenkeyboard.h>
 
 static QObject *createDeviceInfoTester(QQmlEngine*, QJSEngine*) {
     return new DeviceInfoTester();
@@ -57,6 +58,12 @@ static QObject *createWindowStateStorage(QQmlEngine *engine, QJSEngine *scriptEn
     Q_UNUSED(engine)
     Q_UNUSED(scriptEngine)
     return new WindowStateStorage();
+}
+
+static QObject *createOnScreenKeyboard(QQmlEngine *, QJSEngine *)
+{
+    // The real one: with no maliit-server on the bus it stays unavailable.
+    return new OnScreenKeyboard();
 }
 
 static QObject *createConstants(QQmlEngine *engine, QJSEngine *scriptEngine)
@@ -104,4 +111,5 @@ void FakeUtilsPlugin::registerTypes(const char *uri)
     qmlRegisterType<ExpressionFilterModel>(uri, 0, 1, "ExpressionFilterModel");
     qmlRegisterType<QuickListProxyModel>(uri, 0, 1, "QuickListProxyModel");
     qmlRegisterType<DisplayCutoutsModel>(uri, 0, 1, "DisplayCutoutsModel");
+    qmlRegisterSingletonType<OnScreenKeyboard>(uri, 0, 1, "OnScreenKeyboard", createOnScreenKeyboard);
 }

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="lomiri">
+  <enum id="com.lomiri.Shell.OnScreenKeyboard.SummonButton">
+    <value nick="never" value="0"/>
+    <value nick="no-keyboard" value="1"/>
+    <value nick="always" value="2"/>
+  </enum>
+  <schema path="/com/lomiri/shell/onscreenkeyboard/" id="com.lomiri.Shell.OnScreenKeyboard">
+    <key enum="com.lomiri.Shell.OnScreenKeyboard.SummonButton" name="summon-button">
+      <default>"no-keyboard"</default>
+      <summary>When the panel shows the keyboard button</summary>
+      <description>The keyboard button in the panel brings the on-screen keyboard up for the focused window, also one that never asks for it (an X11 program, a game), and types into it. "never", "no-keyboard" (while no hardware keyboard is attached) or "always".</description>
+    </key>
+  </schema>
+</schemalist>

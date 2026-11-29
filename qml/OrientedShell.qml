@@ -319,7 +319,8 @@ Item {
         supportsMultiColorLed: deviceConfiguration.supportsMultiColorLed
         lightIndicators: root.lightIndicators
         oskEnabled: (!hasKeyboard && Screens.count === 1) ||
-                    lomiriSettings.alwaysShowOsk || forceOSKEnabled
+                    lomiriSettings.alwaysShowOsk || forceOSKEnabled ||
+                    OnScreenKeyboard.requested
 
         // Multiscreen support: in addition to judging by the device type, go by the screen type.
         // This allows very flexible usecases beyond the typical "connect a phone to a monitor".

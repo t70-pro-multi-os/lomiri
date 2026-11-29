@@ -1014,3 +1014,7 @@ msgstr "저장"
 #: qml/Components/ScreenshotEditor.qml:100
 msgid "Share"
 msgstr "공유"
+
+#: qml/Panel/OnScreenKeyboardButton.qml:37
+msgid "On-screen keyboard"
+msgstr "화면 키보드"

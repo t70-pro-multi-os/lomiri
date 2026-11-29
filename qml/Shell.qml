@@ -716,8 +716,37 @@ StyledItem {
                             || greeter.hasLockedApp
             greeterShown: greeter && greeter.shown
             hasKeyboard: shell.hasKeyboard
+            oskButtonWanted: OnScreenKeyboard.available
+                             && !!shell.topLevelSurfaceList.focusedWindow
+                             && !stage.spreadShown
+                             && !screenshotEditor.visible
+                             && (oskRequest.buttonPolicy === "always"
+                                 || (oskRequest.buttonPolicy === "no-keyboard" && !shell.hasKeyboard))
             panelState: panelState
             supportsMultiColorLed: shell.supportsMultiColorLed
+        }
+
+        GSettings {
+            id: oskButtonSettings
+            schema.id: "com.lomiri.Shell.OnScreenKeyboard"
+        }
+
+        // The keyboard brought up on request belongs to the window it was
+        // asked for: it goes when another window gets the focus or the
+        // greeter comes up.
+        QtObject {
+            id: oskRequest
+            readonly property var focusedWindow: shell.topLevelSurfaceList.focusedWindow
+            readonly property bool greeterShown: greeter && greeter.shown
+            // The panel's keyboard button: never, no-keyboard (while no
+            // hardware keyboard is attached) or always
+            readonly property string buttonPolicy: oskButtonSettings.summonButton || "no-keyboard"
+            function release() {
+                if (OnScreenKeyboard.requested || OnScreenKeyboard.forced)
+                    OnScreenKeyboard.hide();
+            }
+            onFocusedWindowChanged: release()
+            onGreeterShownChanged: if (greeterShown) release()
         }
 
         Launcher {
