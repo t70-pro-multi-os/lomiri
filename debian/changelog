@@ -1,3 +1,10 @@
+lomiri (0.6.2+0~20261129041526.552+ubports26.04.1~1.gbpfeda2b+t70pro3) unstable; urgency=medium
+
+  * The launcher's Ubuntu button opens the app drawer again, as before the
+    home screen; the physical home key still brings up the home screen.
+
+ -- lexia lim <limlexia@gmail.com>  Sun, 29 Nov 2026 16:10:00 +0900
+
 lomiri (0.6.2+0~20261129041526.552+ubports26.04.1~1.gbpfeda2b+t70pro2) unstable; urgency=medium
 
   * On upstream main feda2bd8, the archive's 0.6.2+0~20261129041526.552.

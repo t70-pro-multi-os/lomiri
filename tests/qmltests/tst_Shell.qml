@@ -1439,6 +1439,18 @@ Rectangle {
             tryCompare(launcher, "drawerShown", true);
         }
 
+        function test_launcherButtonOpensTheDrawer() {
+            loadShell("phone", 1);
+            swipeAwayGreeter();
+            var stage = findChild(shell, "stage");
+            var launcher = findChild(shell, "launcher");
+            // An app covers the screen: the Ubuntu button still opens the
+            // app drawer directly, not the home screen.
+            shell.showHome();
+            tryCompare(launcher, "drawerShown", true);
+            compare(stage.homeShown, false);
+        }
+
         function test_homeKeyShowsTheHomeScreenThenTheDrawer() {
             loadShell("phone", 1);
             swipeAwayGreeter();

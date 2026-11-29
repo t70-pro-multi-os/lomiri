@@ -611,13 +611,10 @@ StyledItem {
             SessionBroadcast.requestHomeShown(AccountsService.user);
         } else {
             if (!greeter.active) {
-                // Android's home button: the home screen when an app covers it,
-                // the app drawer when the home screen is already there.
-                if (stage.goHome()) {
-                    launcher.hide();
-                } else {
-                    launcher.toggleDrawer(false);
-                }
+                // The launcher's Ubuntu button opens the app drawer, as it
+                // always has; the home screen is under the windows, and the
+                // physical home key (WindowInputMonitor) brings it up.
+                launcher.toggleDrawer(false);
             } else {
                 greeterLoader.toggleDrawerAfterUnlock = true;
             }
