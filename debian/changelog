@@ -1,3 +1,12 @@
+lomiri (0.6.2+0~20261129041526.552+ubports26.04.1~1.gbpfeda2b+t70pro5) unstable; urgency=medium
+
+  * Korean: fuzzy and untranslated entries translated; the workspace
+    spread strings use i18n.tr() instead of qsTr(), and the screenshot
+    editor is in po/POTFILES.in, so both get translated. PIN and
+    비밀번호 for passcode and passphrase, as System Settings.
+
+ -- lexia lim <limlexia@gmail.com>  Mon, 30 Nov 2026 00:20:00 +0900
+
 lomiri (0.6.2+0~20261129041526.552+ubports26.04.1~1.gbpfeda2b+t70pro4) unstable; urgency=medium
 
   * The shell orientation on the session bus: /com/lomiri/Shell/Orientation,

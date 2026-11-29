@@ -197,7 +197,7 @@ Item {
                 anchors.horizontalCenter: parent.horizontalCenter
             }
             Label {
-                text: qsTr("Drop here")
+                text: i18n.tr("Drop here")
                 color: "white"
             }
         }
@@ -219,7 +219,7 @@ Item {
                 anchors.horizontalCenter: parent.horizontalCenter
             }
             Label {
-                text: qsTr("Drop and go")
+                text: i18n.tr("Drop and go")
                 color: "white"
             }
         }

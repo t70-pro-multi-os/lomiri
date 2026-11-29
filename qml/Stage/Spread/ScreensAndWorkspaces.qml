@@ -188,7 +188,7 @@ Item {
                                     highlightColor: "transparent"
                                     ListItemLayout {
                                         id: layout
-                                        title.text: qsTr("Add workspace")
+                                        title.text: i18n.tr("Add workspace")
                                         title.color: "black"
                                     }
                                     onClicked: {

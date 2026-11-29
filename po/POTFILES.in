@@ -331,6 +331,7 @@ qml/Components/PinPadButton.qml
 qml/Components/Rating.qml
 qml/Components/RatingStyle.qml
 qml/Components/RotateButton.qml
+qml/Components/ScreenshotEditor.qml
 qml/Components/ScrollCalculator.qml
 qml/Components/SearchHistoryModel/SearchHistoryModel.qml
 qml/Components/SharingPicker.qml
