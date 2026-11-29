@@ -1,3 +1,9 @@
+lomiri (0.6.2+0~20261129041526.552+ubports26.04.1~1.gbpfeda2b+t70pro2) unstable; urgency=medium
+
+  * On upstream main feda2bd8, the archive's 0.6.2+0~20261129041526.552.
+
+ -- lexia lim <limlexia@gmail.com>  Sun, 29 Nov 2026 15:05:00 +0900
+
 lomiri (0.6.2+0~20261128084721.551+ubports26.04.1~1.gbp920c1e+t70pro1) resolute; urgency=medium
 
   * A home screen on the desktop area: pages of the user's apps and
