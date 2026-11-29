@@ -30,6 +30,7 @@ set(QMLPLUGIN_SRC
     windowinputfilter.cpp
     easingcurve.cpp
     windowstatestorage.cpp
+    shellorientationexport.cpp
     timezoneFormatter.cpp
     inputeventgenerator.cpp
     deviceconfig.cpp

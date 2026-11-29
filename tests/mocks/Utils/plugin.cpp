@@ -31,6 +31,7 @@
 // plugin
 #include <activefocuslogger.h>
 #include <inputwatcher.h>
+#include <shellorientationexport.h>
 #include <qlimitproxymodelqml.h>
 #include <lomirisortfilterproxymodelqml.h>
 #include <lomirimenumodelpaths.h>
@@ -87,6 +88,7 @@ void FakeUtilsPlugin::registerTypes(const char *uri)
     qmlRegisterType<EasingCurve>(uri, 0, 1, "EasingCurve");
     qmlRegisterSingletonType<WindowStateStorage>(uri, 0, 1, "WindowStateStorage", createWindowStateStorage);
     qmlRegisterType<InputWatcher>(uri, 0, 1, "InputWatcher");
+    qmlRegisterType<ShellOrientationExport>(uri, 0, 1, "ShellOrientationExport");
     qmlRegisterSingletonType<Constants>(uri, 0, 1, "Constants", createConstants);
     qmlRegisterSingletonType<TimezoneFormatter>(uri, 0, 1, "TimezoneFormatter",
                                                 [](QQmlEngine*, QJSEngine*) -> QObject* { return new TimezoneFormatter; });

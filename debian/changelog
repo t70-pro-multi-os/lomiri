@@ -1,3 +1,13 @@
+lomiri (0.6.2+0~20261129041526.552+ubports26.04.1~1.gbpfeda2b+t70pro4) unstable; urgency=medium
+
+  * The shell orientation on the session bus: /com/lomiri/Shell/Orientation,
+    interface com.lomiri.Shell.Orientation, properties Angle (against the
+    screen native orientation) and NativeOrientation with PropertiesChanged,
+    for Waydroid, whose Android takes its window for the natural orientation
+    while cameras and sensors report against the device real one.
+
+ -- lexia lim <limlexia@gmail.com>  Sun, 29 Nov 2026 21:30:00 +0900
+
 lomiri (0.6.2+0~20261129041526.552+ubports26.04.1~1.gbpfeda2b+t70pro3) unstable; urgency=medium
 
   * The launcher's Ubuntu button opens the app drawer again, as before the

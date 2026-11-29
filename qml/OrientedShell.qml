@@ -87,6 +87,15 @@ Item {
     property bool orientationLocked: OrientationLock.enabled
     property var orientationLock: OrientationLock
 
+    // The shell's orientation on the session bus (/com/lomiri/Shell/Orientation)
+    // for clients that draw for a device orientation of their own: Waydroid's
+    // Android takes its window, as it stands, for the natural orientation while
+    // its cameras and sensors report against the device's real one.
+    ShellOrientationExport {
+        angle: shell.orientationAngle
+        nativeLandscape: orientations.native_ === Qt.LandscapeOrientation
+    }
+
     InputDeviceModel {
         id: miceModel
         deviceFilter: InputInfo.Mouse
