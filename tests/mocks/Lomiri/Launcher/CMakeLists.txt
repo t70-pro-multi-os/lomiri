@@ -14,6 +14,8 @@ set(MockLauncherModel_SOURCES
     MockLauncherItem.cpp
     MockQuickListModel.cpp
     MockAppDrawerModel.cpp
+    MockHomeScreenBackend.cpp
+    ${CMAKE_SOURCE_DIR}/plugins/Lomiri/Launcher/homescreenmodel.cpp
     ${CMAKE_SOURCE_DIR}/plugins/Utils/applicationsfiltermodel.cpp
 )
 

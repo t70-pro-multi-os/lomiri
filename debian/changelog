@@ -1,3 +1,14 @@
+lomiri (0.6.2+0~20261128084721.551+ubports26.04.1~1.gbp920c1e+t70pro1) resolute; urgency=medium
+
+  * A home screen on the desktop area: pages of the user's apps and
+    folders, a clock and an app search field; long press for app info,
+    removal and dragging (onto an app makes a folder); added from the
+    app drawer's new long-press menu or the launcher's quicklist, newly
+    installed apps too (com.lomiri.Shell.HomeScreen). The home button
+    shows it over the apps in staged mode and opens the drawer from it.
+
+ -- lexia lim <limlexia@gmail.com>  Sun, 29 Nov 2026 13:25:41 +0900
+
 lomiri (0.6.2) unstable; urgency=medium
 
   * Upstream-provided Debian package for lomiri. See upstream ChangeLog

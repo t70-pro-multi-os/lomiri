@@ -136,6 +136,9 @@ plugins/Lomiri/Launcher/dbusinterface.cpp
 plugins/Lomiri/Launcher/dbusinterface.h
 plugins/Lomiri/Launcher/gsettings.cpp
 plugins/Lomiri/Launcher/gsettings.h
+plugins/Lomiri/Launcher/homescreenbackend.cpp
+plugins/Lomiri/Launcher/homescreenmodel.cpp
+plugins/Lomiri/Launcher/homescreenmodel.h
 plugins/Lomiri/Launcher/launcheritem.cpp
 plugins/Lomiri/Launcher/launcheritem.h
 plugins/Lomiri/Launcher/launchermodel.cpp
@@ -371,6 +374,9 @@ qml/Greeter/TextPrompt.qml
 qml/Launcher/DrawerGridView.qml
 qml/Launcher/Drawer.qml
 qml/Launcher/FoldingLauncherDelegate.qml
+qml/Launcher/HomeScreenIcon.qml
+qml/Launcher/HomeScreenMenuItem.qml
+qml/Launcher/HomeScreen.qml
 qml/Launcher/LauncherDelegate.qml
 qml/Launcher/LauncherPanel.qml
 qml/Launcher/Launcher.qml
@@ -584,6 +590,7 @@ tests/mocks/Lomiri/InputInfo/qinputdeviceinfo_mock.cpp
 tests/mocks/Lomiri/InputInfo/qinputdeviceinfo_mock_p.h
 tests/mocks/Lomiri/Launcher/MockAppDrawerModel.cpp
 tests/mocks/Lomiri/Launcher/MockAppDrawerModel.h
+tests/mocks/Lomiri/Launcher/MockHomeScreenBackend.cpp
 tests/mocks/Lomiri/Launcher/MockLauncherItem.cpp
 tests/mocks/Lomiri/Launcher/MockLauncherItem.h
 tests/mocks/Lomiri/Launcher/MockLauncherModel.cpp

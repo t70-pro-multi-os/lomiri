@@ -182,6 +182,12 @@ Q_SIGNALS:
       */
     void hint();
 
+    /**
+      * @brief Emitted when the user asked to put the app on the home screen,
+      * from the launcher's quicklist. The shell adds it.
+      */
+    void addToHomeScreenRequested(const QString &appId);
+
 protected:
     /// @cond
     QHash<int, QByteArray> m_roleNames;

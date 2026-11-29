@@ -233,6 +233,7 @@ StyledItem {
     }
 
     function activateApplication(appId) {
+        stage.homeShown = false;
         topLevelSurfaceList.pendingActivation();
 
         // Either open the app in our own session, or -- if we're acting as a
@@ -314,9 +315,15 @@ StyledItem {
         onHomeKeyActivated: {
             // Ignore when greeter is active, to avoid pocket presses
             if (!greeter.active) {
-                launcher.toggleDrawer(/* focusInputField */  false,
-                                      /* onlyOpen */         false,
-                                      /* alsoToggleLauncher */ true);
+                // As the launcher's home button: the home screen first when an
+                // app covers it (staged modes), else the app drawer.
+                if (stage.goHome()) {
+                    launcher.hide();
+                } else {
+                    launcher.toggleDrawer(/* focusInputField */  false,
+                                          /* onlyOpen */         false,
+                                          /* alsoToggleLauncher */ true);
+                }
             }
         }
         onTouchBegun: { cursor.opacity = 0; }
@@ -339,6 +346,20 @@ StyledItem {
     GSettings {
         id: settings
         schema.id: "com.lomiri.Shell"
+    }
+
+    HomeScreenModel {
+        id: homeScreenModel
+        objectName: "homeScreenModel"
+    }
+
+    Connections {
+        target: LauncherModel
+        function onAddToHomeScreenRequested(appId) { homeScreenModel.addApp(appId); }
+    }
+
+    function showAppInfo(appId) {
+        Qt.openUrlExternally("settings:///system/app-permissions?app=" + encodeURIComponent(appId));
     }
 
     PanelState {
@@ -368,6 +389,13 @@ StyledItem {
             rightEdgePushProgress: rightEdgeBarrier.progress
             availableDesktopArea: availableDesktopAreaItem
             launcherLeftMargin: launcher.visibleWidth
+            homeScreenModel: homeScreenModel
+            onHomeAppRequested: {
+                greeter.notifyUserRequestedApp();
+                shell.activateApplication(appId);
+            }
+            onHomeDrawerRequested: launcher.toggleDrawer(focusSearch, true)
+            onHomeAppInfoRequested: shell.showAppInfo(appId)
 
             property string usageScenario: shell.usageScenario === "phone" || greeter.hasLockedApp
                                                        ? "phone"
@@ -583,7 +611,13 @@ StyledItem {
             SessionBroadcast.requestHomeShown(AccountsService.user);
         } else {
             if (!greeter.active) {
-                launcher.toggleDrawer(false);
+                // Android's home button: the home screen when an app covers it,
+                // the app drawer when the home screen is already there.
+                if (stage.goHome()) {
+                    launcher.hide();
+                } else {
+                    launcher.toggleDrawer(false);
+                }
             } else {
                 greeterLoader.toggleDrawerAfterUnlock = true;
             }
@@ -715,6 +749,8 @@ StyledItem {
             drawerEnabled: !greeter.active && tutorial.launcherLongSwipeEnabled
             privateMode: greeter.active
             background: wallpaperResolver.resolvedImage
+            homeScreenModel: homeScreenModel
+            onAppInfoRequested: shell.showAppInfo(appId)
 
             // It can be assumed that the Launcher and Panel would overlap if
             // the Panel is open and taking up the full width of the shell

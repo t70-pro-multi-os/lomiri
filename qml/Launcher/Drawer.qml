@@ -37,6 +37,8 @@ FocusScope {
     property var fullyOpen: x === 0
     property var fullyClosed: x === -width
     signal applicationSelected(string appId)
+    signal appInfoRequested(string appId)
+    property var homeScreenModel: null
 
     // Request that the Drawer is opened fully, if it was partially closed then
     // brought back
@@ -293,12 +295,7 @@ FocusScope {
                 readonly property bool focused: index === GridView.view.currentIndex && GridView.view.activeFocus
 
                 onClicked: root.applicationSelected(model.appId)
-                onPressAndHold: {
-                  if (model.appId.includes(".")) { // Open OpenStore page if app is a click
-                    var splitAppId = model.appId.split("_");
-                    Qt.openUrlExternally("https://open-store.io/app/" + model.appId.replace("_" + splitAppId[splitAppId.length-1],"") + "/");
-                  }
-                }
+                onPressAndHold: drawerMenu.open(drawerDelegate, model.appId)
                 z: loader.active ? 1 : 0
 
                 Column {
@@ -380,6 +377,79 @@ FocusScope {
                                 }
                             }
                         }
+                    }
+                }
+            }
+        }
+    }
+
+    // Long-press menu of an app: home screen, app info, OpenStore page.
+    Item {
+        id: drawerMenu
+        objectName: "drawerMenu"
+        anchors.fill: parent
+        visible: false
+        z: 100
+
+        property string appId: ""
+        readonly property bool onHome: root.homeScreenModel !== null && drawerMenu.visible
+                                       && root.homeScreenModel.contains(drawerMenu.appId)
+
+        function open(item, appId) {
+            drawerMenu.appId = appId;
+            var p = item.mapToItem(drawerMenu, item.width / 2, item.height * 0.6);
+            drawerMenuBox.x = Math.max(units.gu(1), Math.min(drawerMenu.width - drawerMenuBox.width - units.gu(1),
+                                                            p.x - drawerMenuBox.width / 2));
+            drawerMenuBox.y = Math.min(p.y, drawerMenu.height - drawerMenuBox.height - units.gu(1));
+            visible = true;
+        }
+        function close() { visible = false; }
+
+        MouseArea {
+            anchors.fill: parent
+            onPressed: drawerMenu.close()
+        }
+
+        Rectangle {
+            id: drawerMenuBox
+            width: units.gu(26)
+            height: drawerMenuColumn.height
+            radius: units.gu(1)
+            color: theme.palette.normal.overlay
+            border.color: theme.palette.normal.base
+
+            Column {
+                id: drawerMenuColumn
+                width: parent.width
+                HomeScreenMenuItem {
+                    objectName: "drawerMenuHome"
+                    visible: root.homeScreenModel !== null
+                    text: drawerMenu.onHome ? i18n.tr("Remove from home screen") : i18n.tr("Add to home screen")
+                    onClicked: {
+                        var appId = drawerMenu.appId;
+                        var onHome = drawerMenu.onHome;
+                        drawerMenu.close();
+                        if (onHome)
+                            root.homeScreenModel.removeApp(appId);
+                        else
+                            root.homeScreenModel.addApp(appId);
+                    }
+                }
+                HomeScreenMenuItem {
+                    objectName: "drawerMenuAppInfo"
+                    text: i18n.tr("App info")
+                    onClicked: { var appId = drawerMenu.appId; drawerMenu.close(); root.appInfoRequested(appId); }
+                }
+                HomeScreenMenuItem {
+                    objectName: "drawerMenuOpenStore"
+                    // A click app: its OpenStore page.
+                    visible: drawerMenu.appId.indexOf(".") >= 0
+                    text: i18n.tr("Open in OpenStore")
+                    onClicked: {
+                        var appId = drawerMenu.appId;
+                        drawerMenu.close();
+                        var splitAppId = appId.split("_");
+                        Qt.openUrlExternally("https://open-store.io/app/" + appId.replace("_" + splitAppId[splitAppId.length-1], "") + "/");
                     }
                 }
             }

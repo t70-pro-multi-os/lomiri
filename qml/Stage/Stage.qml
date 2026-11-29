@@ -27,6 +27,7 @@ import Lomiri.Gestures 0.1
 import GlobalShortcut 1.0
 import GSettings 1.0
 import "Spread"
+import "../Launcher" as LauncherUI
 import "Spread/MathUtils.js" as MathUtils
 import ProcessControl 0.1
 import WindowManager 1.0
@@ -72,12 +73,35 @@ FocusScope {
     readonly property alias previewRectangle: fakeRectangle
 
     readonly property bool spreadShown: state == "spread"
-    readonly property var mainApp: priv.focusedAppDelegate ? priv.focusedAppDelegate.application : null
+    readonly property var mainApp: priv.focusedAppDelegate && !homeOverlay ? priv.focusedAppDelegate.application : null
+
+    // The home screen (HomeScreenModel): on the desktop area under the windows,
+    // and in staged modes over them while homeShown (the home button).
+    property var homeScreenModel: null
+    property bool homeShown: false
+    readonly property bool homeOverlay: homeShown && (state === "staged" || state === "stagedWithSideStage")
+    signal homeAppRequested(string appId)
+    signal homeDrawerRequested(bool focusSearch)
+    signal homeAppInfoRequested(string appId)
+
+    // Goes to the home screen when an app covers it (staged modes): the home
+    // screen comes over the apps, which suspend as Android pauses them. False
+    // when it is already shown, so that the home button opens the app drawer
+    // then, and in windowed mode, where the home button stays the drawer (the
+    // home screen is the desktop under the windows; Super+Ctrl+D shows it).
+    function goHome() {
+        if (!homeScreenModel || !homeScreenModel.enabled || !interactive || mode === "windowed")
+            return false;
+        if (homeShown || topLevelSurfaceList.count === 0)
+            return false;
+        homeShown = true;
+        return true;
+    }
 
     // application windows never rotate independently
     property int mainAppWindowOrientationAngle: shellOrientationAngle
 
-    property bool orientationChangesEnabled: !priv.focusedAppDelegate || priv.focusedAppDelegate.orientationChangesEnabled
+    property bool orientationChangesEnabled: !priv.focusedAppDelegate || homeOverlay || priv.focusedAppDelegate.orientationChangesEnabled
 
     property int supportedOrientations: {
         if (mainApp) {
@@ -113,7 +137,7 @@ FocusScope {
         target: topLevelSurfaceList
         restoreMode: Binding.RestoreBinding
         property: "rootFocus"
-        value: interactive
+        value: interactive && !homeOverlay
     }
 
     onInteractiveChanged: {
@@ -446,6 +470,7 @@ FocusScope {
         onGoneToSpreadChanged: if (!goneToSpread) altTabInProgress = false;
 
         property int closingIndex: -1
+        property int lastWindowCount: 0
         property int animationDuration: LomiriAnimation.FastDuration
 
         function updateForegroundMaximizedApp() {
@@ -650,7 +675,7 @@ FocusScope {
             //       in staged mode, when it switches to Windowed mode it will suddenly
             //       resume all those apps at once. We might want to avoid that.
             property var requestedState: root.mode === "windowed"
-                   || (!root.suspended && model.application && priv.focusedAppDelegate &&
+                   || (!root.suspended && !root.homeOverlay && model.application && priv.focusedAppDelegate &&
                        (priv.focusedAppDelegate.appId === model.application.appId ||
                         priv.mainStageAppId === model.application.appId ||
                         priv.sideStageAppId === model.application.appId))
@@ -998,6 +1023,33 @@ FocusScope {
         Connections {
             target: root.topLevelSurfaceList
             function onListChanged() { priv.updateMainAndSideStageIndexes() }
+            // A new window (an app started from anywhere) leaves the home screen.
+            function onCountChanged() {
+                if (root.topLevelSurfaceList.count > priv.lastWindowCount || root.topLevelSurfaceList.count === 0)
+                    root.homeShown = false;
+                priv.lastWindowCount = root.topLevelSurfaceList.count;
+            }
+        }
+
+        LauncherUI.HomeScreen {
+            id: homeScreen
+            objectName: "homeScreen"
+            anchors.fill: parent
+            model: root.homeScreenModel
+            background: root.background
+            overlay: root.homeOverlay
+            contentX: root.availableDesktopArea ? root.availableDesktopArea.x : 0
+            contentY: root.availableDesktopArea ? root.availableDesktopArea.y : 0
+            interactive: root.interactive || root.homeOverlay
+            // Over the windows while the home button shows it, else under them.
+            z: root.homeOverlay ? 500 : -1
+            visible: root.homeScreenModel !== null && root.homeScreenModel.enabled && !root.suspended
+                     && (root.state === "windowed"
+                         || ((root.state === "staged" || root.state === "stagedWithSideStage")
+                             && (root.homeShown || root.topLevelSurfaceList.count === 0)))
+            onAppRequested: root.homeAppRequested(appId)
+            onDrawerRequested: root.homeDrawerRequested(focusSearch)
+            onAppInfoRequested: root.homeAppInfoRequested(appId)
         }
 
 
@@ -1337,6 +1389,7 @@ FocusScope {
 
 
                 function activate() {
+                    root.homeShown = false;
                     if (model.window.focused) {
                         updateQmlFocusFromMirSurfaceFocus();
                     } else {

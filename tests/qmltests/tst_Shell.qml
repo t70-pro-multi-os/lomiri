@@ -1439,6 +1439,27 @@ Rectangle {
             tryCompare(launcher, "drawerShown", true);
         }
 
+        function test_homeKeyShowsTheHomeScreenThenTheDrawer() {
+            loadShell("phone", 1);
+            swipeAwayGreeter();
+            var stage = findChild(shell, "stage");
+            var launcher = findChild(shell, "launcher");
+            var home = findChild(stage, "homeScreen");
+            verify(home);
+            compare(stage.homeShown, false);
+
+            var windowInputMonitor = findInvisibleChild(shell, "windowInputMonitor");
+            // An app covers the screen: home first, as Android's home button.
+            windowInputMonitor.homeKeyActivated();
+            tryCompare(stage, "homeShown", true);
+            tryCompare(home, "visible", true);
+            compare(launcher.drawerShown, false);
+
+            // At home: the app drawer.
+            windowInputMonitor.homeKeyActivated();
+            tryCompare(launcher, "drawerShown", true);
+        }
+
         function test_tabletLogin_data() {
             return [
                 {tag: "auth error", user: "auth-error", loggedIn: false, password: ""},

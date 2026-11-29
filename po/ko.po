@@ -1418,3 +1418,35 @@ msgstr "아주 약한 암호"
 
 #~ msgid "Call back"
 #~ msgstr "부재중 번호로 전화"
+
+#: plugins/Lomiri/Launcher/launcheritem.cpp qml/Launcher/Drawer.qml
+msgid "Add to home screen"
+msgstr "홈 화면에 추가"
+
+#: qml/Launcher/HomeScreen.qml qml/Launcher/Drawer.qml
+msgid "Remove from home screen"
+msgstr "홈 화면에서 삭제"
+
+#: qml/Launcher/HomeScreen.qml qml/Launcher/Drawer.qml
+msgid "App info"
+msgstr "앱 정보"
+
+#: qml/Launcher/Drawer.qml
+msgid "Open in OpenStore"
+msgstr "OpenStore에서 보기"
+
+#: qml/Launcher/HomeScreen.qml
+msgid "Search apps…"
+msgstr "앱 검색…"
+
+#: qml/Launcher/HomeScreen.qml
+msgid "Folder"
+msgstr "폴더"
+
+#: qml/Launcher/HomeScreen.qml
+msgid "Open folder"
+msgstr "폴더 열기"
+
+#: qml/Launcher/HomeScreen.qml
+msgid "Long-press an app in the app drawer to add it to the home screen"
+msgstr "앱 서랍에서 앱을 길게 눌러 홈 화면에 추가하세요"

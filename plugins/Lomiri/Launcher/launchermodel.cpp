@@ -200,6 +200,8 @@ void LauncherModel::quickListActionInvoked(const QString &appId, int actionIndex
             } else {
                 pin(appId);
             }
+        } else if (actionId == QLatin1String("home_item")) {
+            Q_EMIT addToHomeScreenRequested(appId);
         } else if (actionId == QStringLiteral("launch_item")) {
             QDesktopServices::openUrl(getUrlForAppId(appId));
         } else if (actionId == QStringLiteral("stop_item")) { // Quit

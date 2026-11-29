@@ -27,6 +27,7 @@ install(PROGRAMS lomiri-greeter-wrapper DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES 51-lomiri-greeter.conf    DESTINATION ${CMAKE_INSTALL_DATADIR}/lightdm/lightdm.conf.d)
 install(FILES lomiri-greeter.rules      DESTINATION ${CMAKE_INSTALL_DATADIR}/polkit-1/rules.d)
 install(FILES devices.conf              DESTINATION ${CMAKE_INSTALL_FULL_SYSCONFDIR}/lomiri)
+install(FILES com.lomiri.Shell.HomeScreen.gschema.xml DESTINATION ${CMAKE_INSTALL_DATADIR}/glib-2.0/schemas)
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/${GREETER_APP}.desktop  DESTINATION ${CMAKE_INSTALL_DATADIR}/lightdm/greeters)
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/version                 DESTINATION ${CMAKE_INSTALL_LOCALSTATEDIR}/lib/lomiri)
 

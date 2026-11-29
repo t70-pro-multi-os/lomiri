@@ -26,6 +26,8 @@ set(QMLLAUNCHERPLUGIN_SRC
     gsettings.cpp
     asadapter.cpp
     appdrawermodel.cpp
+    homescreenmodel.cpp
+    homescreenbackend.cpp
     ualwrapper.cpp
     xdgwatcher.cpp
     iconcachewatcher.cpp

@@ -97,6 +97,19 @@ add_lomiri_unittest(AppDrawerModel dbus-test-runner
         --wait-for org.freedesktop.Accounts
 )
 
+### HomeScreenModelTest
+add_executable(homescreenmodeltestExec
+    homescreenmodeltest.cpp
+    ${CMAKE_SOURCE_DIR}/plugins/Lomiri/Launcher/homescreenmodel.cpp
+    )
+target_link_libraries(homescreenmodeltestExec
+    Qt5::Test Qt5::Core
+    )
+install(TARGETS homescreenmodeltestExec
+    DESTINATION "${SHELL_PRIVATE_FULL_LIBEXECDIR}/tests/plugins/Lomiri/Launcher"
+    )
+add_lomiri_unittest(HomeScreenModel homescreenmodeltestExec)
+
 # copy sample application files into build directory for shadow builds
 file(COPY applications
      DESTINATION ${CMAKE_CURRENT_BINARY_DIR}

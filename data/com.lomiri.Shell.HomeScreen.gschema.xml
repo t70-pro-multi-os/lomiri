@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="lomiri">
+  <schema path="/com/lomiri/shell/homescreen/" id="com.lomiri.Shell.HomeScreen">
+    <key type="b" name="enabled">
+      <default>true</default>
+      <summary>Show the home screen</summary>
+      <description>Show the apps and folders the user put on the home screen in the desktop area, and go to it with the home button when an app covers the screen.</description>
+    </key>
+    <key type="s" name="layout">
+      <default>""</default>
+      <summary>Home screen layout</summary>
+      <description>JSON: {"version": 1, "items": [...]}, each item {"appId", "page", "row", "column"} or a folder {"folder": name, "apps": [appId, ...], "page", "row", "column"}.</description>
+    </key>
+    <key type="b" name="add-new-apps">
+      <default>true</default>
+      <summary>Add newly installed apps to the home screen</summary>
+      <description>Put each app that gets installed in the first free cell of the home screen.</description>
+    </key>
+    <key type="b" name="initialized">
+      <default>false</default>
+      <summary>The home screen has been set up</summary>
+      <description>Set once the first home screen got the launcher's pinned apps.</description>
+    </key>
+  </schema>
+</schemalist>

@@ -49,6 +49,12 @@ LauncherItem::LauncherItem(const QString &appId, const QString &name, const QStr
     pinningAction.setIsPrivate(true);
     m_quickList->appendAction(pinningAction);
 
+    QuickListEntry homeAction;
+    homeAction.setActionId(QStringLiteral("home_item"));
+    homeAction.setText(gettext("Add to home screen"));
+    homeAction.setIsPrivate(true);
+    m_quickList->appendAction(homeAction);
+
     m_quitAction.setActionId(QStringLiteral("stop_item"));
     m_quitAction.setIcon(QStringLiteral("application-exit"));
     m_quitAction.setText(gettext("Quit"));

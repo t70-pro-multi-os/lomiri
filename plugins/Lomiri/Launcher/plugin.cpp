@@ -27,6 +27,7 @@
 #include "launchermodel.h"
 #include "launcheritem.h"
 #include "appdrawermodel.h"
+#include "homescreenmodel.h"
 
 using namespace lomiri::shell::launcher;
 
@@ -47,4 +48,5 @@ void LomiriLauncherPlugin::registerTypes(const char *uri)
     qmlRegisterUncreatableType<LauncherItem>(uri, 0, 1, "LauncherItem", QStringLiteral("Can't create new Launcher Items in QML. Get them from the LauncherModel."));
     qmlRegisterUncreatableType<QuickListModel>(uri, 0, 1, "QuickListModel", QStringLiteral("Can't create a QuickListModel in QML. Get them from the LauncherItems."));
     qmlRegisterType<AppDrawerModel>(uri, 0, 1, "AppDrawerModel");
+    qmlRegisterType<HomeScreenModel>(uri, 0, 1, "HomeScreenModel");
 }

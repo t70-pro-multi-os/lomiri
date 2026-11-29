@@ -22,6 +22,7 @@
 #include "MockLauncherItem.h"
 #include "MockQuickListModel.h"
 #include "MockAppDrawerModel.h"
+#include "homescreenmodel.h"
 
 #include <lomiri/shell/launcher/LauncherModelInterface.h>
 #include <lomiri/shell/launcher/LauncherItemInterface.h>
@@ -49,4 +50,5 @@ void TestLauncherPlugin::registerTypes(const char* uri)
     qmlRegisterUncreatableType<MockLauncherItem>(uri, 0, 1, "LauncherItem", "Can't create LauncherItems in QML. Get them from the LauncherModel");
     qmlRegisterUncreatableType<MockQuickListModel>(uri, 0, 1, "QuickListModel", "Can't create QuickLists in QML. Get them from the LauncherItems");
     qmlRegisterType<MockAppDrawerModel>(uri, 0, 1, "AppDrawerModel");
+    qmlRegisterType<HomeScreenModel>(uri, 0, 1, "HomeScreenModel");
 }

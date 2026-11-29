@@ -59,6 +59,8 @@ FocusScope {
 
     // emitted when the dash icon in the launcher has been tapped
     signal showDashHome()
+    signal appInfoRequested(string appId)
+    property var homeScreenModel: null
 
     onStateChanged: {
         if (state == "") {
@@ -413,6 +415,11 @@ FocusScope {
         background: root.background
         width: Math.min(root.width, units.gu(81))
         panelWidth: panel.width
+        homeScreenModel: root.homeScreenModel
+        onAppInfoRequested: {
+            root.hide();
+            root.appInfoRequested(appId);
+        }
         allowSlidingAnimation: !dragArea.dragging && !launcherDragArea.drag.active && panel.animate
 
         onApplicationSelected: {

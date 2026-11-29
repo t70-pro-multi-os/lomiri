@@ -25,6 +25,7 @@ import "../../../qml/Stage"
 import Lomiri.Components 1.3
 import QtMir.Application 0.1
 import WindowManager 1.0
+import Lomiri.Launcher 0.1
 
 Item {
     id: root
@@ -37,6 +38,10 @@ Item {
 
     ApplicationMenuDataLoader {
         id: appMenuData
+    }
+
+    HomeScreenModel {
+        id: homeModel
     }
 
     Stage {
@@ -401,6 +406,40 @@ Item {
             stage.suspended = false;
 
             tryCompare(delegate.application, "requestedState", ApplicationInfoInterface.RequestedRunning);
+        }
+
+        function test_homeButtonShowsTheHomeScreenOverApps() {
+            stage.homeScreenModel = homeModel;
+            addApps(1);
+            var delegate = findChild(stage, "appDelegate_" + topLevelSurfaceList.idAt(0));
+            verify(delegate);
+            tryCompare(delegate, "focus", true);
+            var home = findChild(stage, "homeScreen");
+            verify(home);
+            compare(home.visible, false);
+
+            verify(stage.goHome());
+            compare(stage.homeShown, true);
+            tryCompare(home, "visible", true);
+            compare(home.overlay, true);
+            compare(stage.mainApp, null);
+            // The apps pause, as on Android.
+            tryCompare(delegate.application, "requestedState", ApplicationInfoInterface.RequestedSuspended);
+            // Already home: the home button opens the drawer then.
+            verify(!stage.goHome());
+
+            // Choosing the app (spread, launcher, home icon) leaves the home screen.
+            delegate.activate();
+            tryCompare(stage, "homeShown", false);
+            tryCompare(home, "visible", false);
+            tryCompare(delegate.application, "requestedState", ApplicationInfoInterface.RequestedRunning);
+
+            // So does a new window.
+            verify(stage.goHome());
+            addApps(1);
+            tryCompare(stage, "homeShown", false);
+
+            stage.homeScreenModel = null;
         }
 
         function test_mouseEdgePush() {

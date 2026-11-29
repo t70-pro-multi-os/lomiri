@@ -17,6 +17,7 @@
 
 import QtQuick 2.15
 import QtQuick.Layouts 1.1
+import QtTest 1.0
 import Lomiri.Components 1.3
 import ".."
 import "../../../qml/Launcher"
@@ -36,12 +37,23 @@ StyledItem {
         color: LomiriColors.graphite // something neither white nor black
     }
 
+    HomeScreenModel {
+        id: homeModel
+    }
+
+    SignalSpy {
+        id: appInfoSpy
+        target: launcher
+        signalName: "appInfoRequested"
+    }
+
     Launcher {
         id: launcher
         x: 0
         y: 0
         width: units.gu(40)
         height: root.height
+        homeScreenModel: homeModel
 
         lockedVisible: lockedVisibleCheckBox.checked
 
@@ -202,6 +214,41 @@ StyledItem {
             tryCompare(launcher, "lastSelectedApplication", "lomiri-dialer-app");
 
             tryCompare(launcher, "state", "");
+        }
+
+        function test_longPressMenuAddsToTheHomeScreen() {
+            var drawer = dragDrawerIntoView();
+            var appList = findChild(drawer, "drawerAppList");
+            var dialerApp = findChild(appList, "drawerItem_lomiri-dialer-app");
+            verify(!!dialerApp);
+            var menu = findChild(drawer, "drawerMenu");
+            verify(!homeModel.contains("lomiri-dialer-app"));
+
+            mousePress(dialerApp);
+            tryCompare(menu, "visible", true);
+            mouseRelease(dialerApp);
+            var homeItem = findChild(menu, "drawerMenuHome");
+            compare(homeItem.text, "Add to home screen");
+            mouseClick(homeItem);
+            tryCompare(menu, "visible", false);
+            verify(homeModel.contains("lomiri-dialer-app"));
+
+            mousePress(dialerApp);
+            tryCompare(menu, "visible", true);
+            mouseRelease(dialerApp);
+            compare(homeItem.text, "Remove from home screen");
+            mouseClick(homeItem);
+            verify(!homeModel.contains("lomiri-dialer-app"));
+
+            appInfoSpy.clear();
+            mousePress(dialerApp);
+            tryCompare(menu, "visible", true);
+            mouseRelease(dialerApp);
+            mouseClick(findChild(menu, "drawerMenuAppInfo"));
+            compare(appInfoSpy.count, 1);
+            compare(appInfoSpy.signalArguments[0][0], "lomiri-dialer-app");
+            // A deb app has no OpenStore page.
+            compare(findChild(menu, "drawerMenuOpenStore").visible, false);
         }
 
         function test_launcherGivesUpFocusAfterLaunchingFromDrawer() {
