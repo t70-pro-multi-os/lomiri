@@ -93,6 +93,8 @@ private Q_SLOTS:
         delete m_userInterface;
         m_spy.clear();
         m_mousePrimaryButtonSpy.clear();
+        m_mouseNaturalScrollSpy.clear();
+        m_secondaryClickSpy.clear();
     }
 
     void testInvalids()
