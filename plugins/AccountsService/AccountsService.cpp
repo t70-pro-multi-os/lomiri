@@ -62,6 +62,11 @@
 #define PROP_TOUCHPAD_SCROLL_SPEED             QStringLiteral("TouchpadScrollSpeed")
 #define PROP_TOUCHPAD_TAP_TO_CLICK             QStringLiteral("TouchpadTapToClick")
 #define PROP_TOUCHPAD_TWO_FINGER_SCROLL        QStringLiteral("TouchpadTwoFingerScroll")
+#define PROP_MOUSE_NATURAL_SCROLL              QStringLiteral("MouseNaturalScroll")
+#define PROP_MOUSE_ACCELERATION                QStringLiteral("MouseAcceleration")
+#define PROP_TOUCHPAD_NATURAL_SCROLL           QStringLiteral("TouchpadNaturalScroll")
+#define PROP_TOUCHPAD_EDGE_SCROLL              QStringLiteral("TouchpadEdgeScroll")
+#define PROP_TOUCHPAD_SECONDARY_CLICK          QStringLiteral("TouchpadSecondaryClick")
 
 using StringMap = QMap<QString,QString>;
 using StringMapList = QList<StringMap>;
@@ -78,6 +83,14 @@ QVariant primaryButtonConverter(const QVariant &value)
     } else {
         return QVariant::fromValue(0); // default to left
     }
+}
+
+// "two-finger" (click with two fingers) or "corner" (click in the
+// bottom-right corner), as the system compositor's setTouchpadSecondaryClick
+// takes it: 0 for two fingers, 1 for the corner.
+QVariant secondaryClickConverter(const QVariant &value)
+{
+    return QVariant::fromValue(value.toString() == QLatin1String("corner") ? 1 : 0);
 }
 
 AccountsService::AccountsService(QObject* parent, const QString &user)
@@ -142,6 +155,17 @@ AccountsService::AccountsService(QObject* parent, const QString &user)
                   m_syscompInput, QStringLiteral("setTouchpadTapToClick"));
     registerProxy(IFACE_UBUNTU_INPUT, PROP_TOUCHPAD_TWO_FINGER_SCROLL,
                   m_syscompInput, QStringLiteral("setTouchpadTwoFingerScroll"));
+    registerProxy(IFACE_UBUNTU_INPUT, PROP_MOUSE_NATURAL_SCROLL,
+                  m_syscompInput, QStringLiteral("setMouseNaturalScroll"));
+    registerProxy(IFACE_UBUNTU_INPUT, PROP_MOUSE_ACCELERATION,
+                  m_syscompInput, QStringLiteral("setMouseAcceleration"));
+    registerProxy(IFACE_UBUNTU_INPUT, PROP_TOUCHPAD_NATURAL_SCROLL,
+                  m_syscompInput, QStringLiteral("setTouchpadNaturalScroll"));
+    registerProxy(IFACE_UBUNTU_INPUT, PROP_TOUCHPAD_EDGE_SCROLL,
+                  m_syscompInput, QStringLiteral("setTouchpadEdgeScroll"));
+    registerProxy(IFACE_UBUNTU_INPUT, PROP_TOUCHPAD_SECONDARY_CLICK,
+                  m_syscompInput, QStringLiteral("setTouchpadSecondaryClick"),
+                  secondaryClickConverter);
 
     setUser(!user.isEmpty() ? user : QString::fromUtf8(g_get_user_name()));
 }

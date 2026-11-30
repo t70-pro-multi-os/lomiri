@@ -1,3 +1,13 @@
+lomiri (0.6.2+0~20261129041526.552+ubports26.04.1~1.gbpfeda2b+t70pro7) unstable; urgency=medium
+
+  * AccountsService: MouseNaturalScroll, MouseAcceleration,
+    TouchpadNaturalScroll, TouchpadEdgeScroll and TouchpadSecondaryClick
+    passed on to the system compositor (setMouseNaturalScroll,
+    setMouseAcceleration, setTouchpadNaturalScroll, setTouchpadEdgeScroll,
+    setTouchpadSecondaryClick), like the other mouse and touchpad settings.
+
+ -- lexia lim <limlexia@gmail.com>  Mon, 30 Nov 2026 09:09:30 +0900
+
 lomiri (0.6.2+0~20261129041526.552+ubports26.04.1~1.gbpfeda2b+t70pro6) unstable; urgency=medium
 
   * The on-screen keyboard on request: a keyboard button in the panel, left

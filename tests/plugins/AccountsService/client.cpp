@@ -45,6 +45,8 @@ public:
         , m_userInterface(nullptr)
         , m_spy(this, &AccountsServiceTest::propertiesChanged)
         , m_mousePrimaryButtonSpy(this, &AccountsServiceTest::setMousePrimaryButtonCalled)
+        , m_mouseNaturalScrollSpy(this, &AccountsServiceTest::setMouseNaturalScrollCalled)
+        , m_secondaryClickSpy(this, &AccountsServiceTest::setTouchpadSecondaryClickCalled)
     {
         m_syscompInputInterface = new QDBusInterface("com.lomiri.SystemCompositor.Input",
                                                      "/com/lomiri/SystemCompositor/Input",
@@ -54,6 +56,10 @@ public:
 
         QObject::connect(m_syscompInputInterface, SIGNAL(setMousePrimaryButtonCalled(int)),
                          this, SIGNAL(setMousePrimaryButtonCalled(int)));
+        QObject::connect(m_syscompInputInterface, SIGNAL(setMouseNaturalScrollCalled(bool)),
+                         this, SIGNAL(setMouseNaturalScrollCalled(bool)));
+        QObject::connect(m_syscompInputInterface, SIGNAL(setTouchpadSecondaryClickCalled(int)),
+                         this, SIGNAL(setTouchpadSecondaryClickCalled(int)));
 
         qDBusRegisterMetaType<StringMap>();
         qDBusRegisterMetaType<StringMapList>();
@@ -305,6 +311,42 @@ private Q_SLOTS:
         QCOMPARE(arguments.at(0).toInt(), 0);
     }
 
+    void testNaturalScrollProxy()
+    {
+        AccountsService session(this, QTest::currentTestFunction());
+        QTRY_COMPARE(m_mouseNaturalScrollSpy.count(), 1);
+        QCOMPARE(m_mouseNaturalScrollSpy.takeFirst().at(0).toBool(), false);
+
+        ASSERT_DBUS_CALL(m_userInterface->asyncCall("Set",
+                                                    "com.lomiri.AccountsService.Input",
+                                                    "MouseNaturalScroll",
+                                                    dbusVariant(true)));
+
+        QTRY_COMPARE(m_mouseNaturalScrollSpy.count(), 1);
+        QCOMPARE(m_mouseNaturalScrollSpy.takeFirst().at(0).toBool(), true);
+    }
+
+    void testSecondaryClickProxy()
+    {
+        AccountsService session(this, QTest::currentTestFunction());
+        QTRY_COMPARE(m_secondaryClickSpy.count(), 1);
+        QCOMPARE(m_secondaryClickSpy.takeFirst().at(0).toInt(), 0);
+
+        ASSERT_DBUS_CALL(m_userInterface->asyncCall("Set",
+                                                    "com.lomiri.AccountsService.Input",
+                                                    "TouchpadSecondaryClick",
+                                                    dbusVariant("corner")));
+        QTRY_COMPARE(m_secondaryClickSpy.count(), 1);
+        QCOMPARE(m_secondaryClickSpy.takeFirst().at(0).toInt(), 1);
+
+        ASSERT_DBUS_CALL(m_userInterface->asyncCall("Set",
+                                                    "com.lomiri.AccountsService.Input",
+                                                    "TouchpadSecondaryClick",
+                                                    dbusVariant("NOPE")));
+        QTRY_COMPARE(m_secondaryClickSpy.count(), 1);
+        QCOMPARE(m_secondaryClickSpy.takeFirst().at(0).toInt(), 0);
+    }
+
     void testInvalidPrimaryButton()
     {
         AccountsService session(this, QTest::currentTestFunction());
@@ -382,12 +424,16 @@ private Q_SLOTS:
 Q_SIGNALS:
     void propertiesChanged(const QString &interface, const QVariantMap &changed, const QStringList &invalid);
     void setMousePrimaryButtonCalled(int button);
+    void setMouseNaturalScrollCalled(bool enable);
+    void setTouchpadSecondaryClickCalled(int method);
 
 private:
     QDBusInterface* m_syscompInputInterface;
     QDBusInterface* m_userInterface;
     QSignalSpy m_spy;
     QSignalSpy m_mousePrimaryButtonSpy;
+    QSignalSpy m_mouseNaturalScrollSpy;
+    QSignalSpy m_secondaryClickSpy;
 };
 
 QTEST_MAIN(AccountsServiceTest)

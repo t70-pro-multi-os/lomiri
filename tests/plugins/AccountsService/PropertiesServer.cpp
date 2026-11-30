@@ -144,6 +144,8 @@ void PropertiesServer::Reset()
     m_properties["com.lomiri.shell.AccountsService.Private"]["FailedLogins"] = 0;
     m_properties["com.lomiri.touch.AccountsService.SecurityPrivacy"]["StatsWelcomeScreen"] = true;
     m_properties["com.lomiri.AccountsService.Input"]["MousePrimaryButton"] = "right";
+    m_properties["com.lomiri.AccountsService.Input"]["MouseNaturalScroll"] = false;
+    m_properties["com.lomiri.AccountsService.Input"]["TouchpadSecondaryClick"] = "two-finger";
     m_properties["com.lomiri.AccountsService.SecurityPrivacy"]["EnableLauncherWhileLocked"] = true;
     m_properties["com.lomiri.AccountsService.SecurityPrivacy"]["EnableIndicatorsWhileLocked"] = true;
     m_properties["com.lomiri.AccountsService.SecurityPrivacy"]["HideNotificationContentWhileLocked"] = false;

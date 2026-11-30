@@ -26,3 +26,13 @@ void LscServer::setMousePrimaryButton(int button)
 {
     Q_EMIT setMousePrimaryButtonCalled(button);
 }
+
+void LscServer::setMouseNaturalScroll(bool enable)
+{
+    Q_EMIT setMouseNaturalScrollCalled(enable);
+}
+
+void LscServer::setTouchpadSecondaryClick(int method)
+{
+    Q_EMIT setTouchpadSecondaryClickCalled(method);
+}

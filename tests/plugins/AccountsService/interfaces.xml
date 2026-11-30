@@ -63,9 +63,21 @@
     <method name="setMousePrimaryButton">
       <arg name="button" type="i" direction="in" />
     </method>
+    <method name="setMouseNaturalScroll">
+      <arg name="enable" type="b" direction="in" />
+    </method>
+    <method name="setTouchpadSecondaryClick">
+      <arg name="method" type="i" direction="in" />
+    </method>
     <!-- Just for testing -->
     <signal name="setMousePrimaryButtonCalled">
       <arg name="button" type="i" direction="out" />
+    </signal>
+    <signal name="setMouseNaturalScrollCalled">
+      <arg name="enable" type="b" direction="out" />
+    </signal>
+    <signal name="setTouchpadSecondaryClickCalled">
+      <arg name="method" type="i" direction="out" />
     </signal>
   </interface>
 </node>

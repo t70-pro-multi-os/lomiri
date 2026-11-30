@@ -30,10 +30,14 @@ public:
 
 public Q_SLOTS:
     void setMousePrimaryButton(int button);
+    void setMouseNaturalScroll(bool enable);
+    void setTouchpadSecondaryClick(int method);
 
 Q_SIGNALS:
     // mock only.
     void setMousePrimaryButtonCalled(int button);
+    void setMouseNaturalScrollCalled(bool enable);
+    void setTouchpadSecondaryClickCalled(int method);
 };
 
 #endif
