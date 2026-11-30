@@ -32,3 +32,17 @@ void InputEventGenerator::generateKeyEvent(Qt::Key key, bool pressed, Qt::Keyboa
     ev.setTimestamp(timestamp);
     QCoreApplication::sendEvent(window(), &ev);
 }
+
+void InputEventGenerator::sendKeyTo(QQuickItem *target, Qt::Key key, quint32 nativeScanCode, quint32 nativeVirtualKey)
+{
+    if (!target) {
+        qWarning() << "InputEventGenerator::sendKeyTo: no target";
+        return;
+    }
+    QKeyEvent press(QEvent::KeyPress, key, Qt::NoModifier, nativeScanCode, nativeVirtualKey, 0);
+    press.setTimestamp(0);
+    QCoreApplication::sendEvent(target, &press);
+    QKeyEvent release(QEvent::KeyRelease, key, Qt::NoModifier, nativeScanCode, nativeVirtualKey, 0);
+    release.setTimestamp(0);
+    QCoreApplication::sendEvent(target, &release);
+}

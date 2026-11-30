@@ -127,6 +127,11 @@ FocusScope {
     }
 
     GSettings {
+        id: androidSettings
+        schema.id: "com.lomiri.Shell.Android"
+    }
+
+    GSettings {
         id: settings
         schema.id: "com.lomiri.Shell"
     }
@@ -2183,6 +2188,15 @@ FocusScope {
 
                     requestedWidth: appDelegate.requestedWidth
                     requestedHeight: appDelegate.requestedHeight - oskOffset
+
+                    // Waydroid's per-app windows (app id waydroid.<package>, the
+                    // launchers its user manager writes); the full Android UI
+                    // window has its own bars.
+                    androidNavigation: !!(androidSettings.navigationBar
+                                          && model.application
+                                          && model.application.appId.indexOf("waydroid.") === 0)
+                    onAndroidHomeClicked: root.homeDrawerRequested(false)
+                    onAndroidRecentsClicked: priv.goneToSpread = true
 
                     onCloseClicked: { appDelegate.close(); }
                     onMaximizeClicked: {

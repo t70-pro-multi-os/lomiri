@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="lomiri">
+  <schema path="/com/lomiri/shell/android/" id="com.lomiri.Shell.Android">
+    <key type="b" name="navigation-bar">
+      <default>true</default>
+      <summary>Android navigation bar under Android app windows</summary>
+      <description>A window that Waydroid opens for a single Android app (multi-window mode) has no Android navigation bar of its own. When true the shell puts Back, Home and Recents under it: Back goes to the app, Home opens the app drawer and Recents the spread. Settings &gt; Android changes it.</description>
+    </key>
+  </schema>
+</schemalist>

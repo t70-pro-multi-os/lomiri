@@ -17,6 +17,7 @@
 import QtQuick 2.15
 import Lomiri.Components 1.3
 import QtMir.Application 0.1
+import Utils 0.1 // InputEventGenerator: the Android Back key
 import "Spread/MathUtils.js" as MathUtils
 import Lomiri.ApplicationMenu 0.1
 import Lomiri.Indicators 0.1 as Indicators
@@ -46,6 +47,16 @@ FocusScope {
     // This will temporarily show/hide the decoration without actually changing the surface's dimensions
     property real showDecoration: 1
     property alias decorationHeight: decoration.height
+
+    // An Android app's own window (Waydroid multi-window mode) has no Android
+    // navigation bar: show Back, Home and Recents under it, its height taken
+    // off what the surface is asked for. Not while the window is counter-
+    // rotated (the bar would sit on the wrong side).
+    property bool androidNavigation: false
+    readonly property bool androidNavigationShown: androidNavigation && !counterRotate
+    readonly property int androidNavigationHeight: androidNavigationShown ? units.gu(5) : 0
+    signal androidHomeClicked()
+    signal androidRecentsClicked()
     property bool animateDecoration: false
     property bool showHighlight: false
     property int highlightSize: units.gu(1)
@@ -114,7 +125,7 @@ FocusScope {
                 PropertyChanges {
                     target: root
                     implicitWidth: counterRotate ? applicationWindow.implicitHeight : applicationWindow.implicitWidth
-                    implicitHeight: root.actualDecorationHeight + (counterRotate ? applicationWindow.implicitWidth:  applicationWindow.implicitHeight)
+                    implicitHeight: root.actualDecorationHeight + (counterRotate ? applicationWindow.implicitWidth:  applicationWindow.implicitHeight) + root.androidNavigationHeight
                 }
             },
             State {
@@ -176,7 +187,7 @@ FocusScope {
         anchors.left: parent.left
         width: implicitWidth
         height: implicitHeight
-        requestedHeight: !counterRotate ? root.requestedHeight - d.requestedDecorationHeight : root.requestedWidth
+        requestedHeight: !counterRotate ? root.requestedHeight - d.requestedDecorationHeight - root.androidNavigationHeight : root.requestedWidth
         requestedWidth: !counterRotate ? root.requestedWidth : root.requestedHeight - d.requestedDecorationHeight
 //        property int oldRequestedWidth: requestedWidth
 //        property int oldRequestedHeight: requestedHeight
@@ -212,6 +223,23 @@ FocusScope {
                 yScale: applicationWindow.itemScale
             }
         ]
+    }
+
+    AndroidNavigationBar {
+        id: androidNavigationBar
+        objectName: "androidNavigationBar"
+        anchors { left: applicationWindow.left; right: applicationWindow.right; top: applicationWindow.bottom }
+        height: root.androidNavigationHeight
+        width: applicationWindow.width
+        // Space kept in the spread too (no resize), only the bar hidden.
+        visible: root.androidNavigationShown && root.scaleToPreviewProgress <= 0
+        onBackClicked: androidKeys.sendKeyTo(applicationWindow.surfaceItem, Qt.Key_Back, 158 /* KEY_BACK */, 0x1008FF26 /* XF86Back */)
+        onHomeClicked: root.androidHomeClicked()
+        onRecentsClicked: root.androidRecentsClicked()
+    }
+
+    InputEventGenerator {
+        id: androidKeys
     }
 
     WindowDecoration {

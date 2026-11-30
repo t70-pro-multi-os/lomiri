@@ -35,6 +35,15 @@ public:
       * lives in and it will be dispatched through the regular event/focus queue.
       */
     Q_INVOKABLE void generateKeyEvent(Qt::Key key, bool pressed, Qt::KeyboardModifiers modifiers = Qt::NoModifier, quint64 timestamp = QDateTime::currentMSecsSinceEpoch(), quint32 nativeScanCode = 0, const QString &text = QString());
+
+    /**
+      * A press and a release of one key, sent straight to target (a window's
+      * surface item, which hands them to its client) rather than to the
+      * focused item. nativeScanCode is the evdev code the client gets
+      * (KEY_BACK = 158), nativeVirtualKey the XKB keysym. Timestamp 0: no
+      * real input event is behind it to look up.
+      */
+    Q_INVOKABLE void sendKeyTo(QQuickItem *target, Qt::Key key, quint32 nativeScanCode, quint32 nativeVirtualKey);
 };
 
 #endif // INPUTEVENTGENERATOR_H

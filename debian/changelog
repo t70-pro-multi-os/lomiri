@@ -1,3 +1,14 @@
+lomiri (0.6.2+0~20261129041526.552+ubports26.04.1~1.gbpfeda2b+t70pro8) unstable; urgency=medium
+
+  * Android app windows (Waydroid multi-window mode, app id waydroid.*)
+    get Android's navigation bar under them: Back goes to the app (the
+    KEY_BACK key, sent to its surface), Home opens the app drawer and
+    Recents the spread. The surface is asked for that much less height.
+    com.lomiri.Shell.Android navigation-bar turns it off (Settings >
+    Android). InputEventGenerator.sendKeyTo sends a key to one item.
+
+ -- lexia lim <limlexia@gmail.com>  Mon, 30 Nov 2026 22:28:39 +0900
+
 lomiri (0.6.2+0~20261129041526.552+ubports26.04.1~1.gbpfeda2b+t70pro7) unstable; urgency=medium
 
   * AccountsService: MouseNaturalScroll, MouseAcceleration,

@@ -39,6 +39,8 @@ FocusScope {
     // FIME - dont export, use interactive property. Need to fix qtmir to handle consumesInputChanged
     // to update surface activeFocus. See mock MirSurfaceItem.
     property alias consumesInput: surfaceItem.consumesInput
+    // The MirSurfaceItem: keys sent to it go to the client (DecoratedWindow's Android Back).
+    readonly property alias surfaceItem: surfaceItem
 
     property bool hadSurface: false
 

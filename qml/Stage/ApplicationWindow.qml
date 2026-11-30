@@ -26,6 +26,7 @@ FocusScope {
 
     // to be read from outside
     property alias interactive: surfaceContainer.interactive
+    readonly property alias surfaceItem: surfaceContainer.surfaceItem
     property bool orientationChangesEnabled: d.supportsSurfaceResize ? d.surfaceOldEnoughToBeResized : true
     readonly property string title: surface && surface.name !== "" ? surface.name : d.name
     readonly property QtObject focusedSurface: d.focusedSurface.surface
