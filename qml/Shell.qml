@@ -379,6 +379,17 @@ StyledItem {
             anchors.fill: parent
             focus: true
 
+            // The stage's states take the focus whenever its mode changes: a
+            // mouse or a keyboard cover with a touchpad is plugged in or out
+            // and the usage mode follows. Behind a shown greeter the stage is
+            // suspended and has no use for the focus, while the greeter's
+            // prompt stops getting the keys that are typed.
+            onFocusChanged: {
+                if (focus && greeter && greeter.shown) {
+                    greeterLoader.focus = true;
+                }
+            }
+
             dragAreaWidth: shell.edgeSize
             background: wallpaperResolver.resolvedImage
             backgroundSourceSize: shell.largestScreenDimension

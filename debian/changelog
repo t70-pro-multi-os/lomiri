@@ -1,3 +1,13 @@
+lomiri (0.6.2+0~20261129041526.552+ubports26.04.1~1.gbpfeda2b+t70pro9) unstable; urgency=medium
+
+  * A shown greeter keeps the keyboard focus when the stage's mode changes.
+    Plugging in a mouse or a keyboard cover with a touchpad switches the
+    usage mode, the stage's states took the focus, and the greeter's
+    password prompt (the login screen's and the lock screen's) got no keys
+    until it was tapped again.
+
+ -- lexia lim <limlexia@gmail.com>  Wed, 02 Dec 2026 08:40:00 +0900
+
 lomiri (0.6.2+0~20261129041526.552+ubports26.04.1~1.gbpfeda2b+t70pro8) unstable; urgency=medium
 
   * Android app windows (Waydroid multi-window mode, app id waydroid.*)
