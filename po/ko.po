@@ -508,7 +508,7 @@ msgstr[0] "%1분"
 #: qml/Greeter/CoverPage.qml:179
 #, qt-format
 msgid "%1, %2 until full"
-msgstr "%1, 완전 충전까지 %2"
+msgstr "완전 충전까지 %1 %2"
 
 #: qml/Greeter/CoverPage.qml:182
 #, qt-format
